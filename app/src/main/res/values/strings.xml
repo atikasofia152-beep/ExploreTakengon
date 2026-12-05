@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ExploreTakengon</string>
+    <string name="tagline">Jelajahi Keindahan Pesona Alam Takengon</string>
+
+    <!-- Navigation -->
+    <string name="menu_home">Beranda</string>
+    <string name="menu_favorites">Favorit</string>
+    <string name="menu_profile">Profil</string>
+
+    <!-- Auth -->
+    <string name="title_login">Selamat Datang</string>
+    <string name="subtitle_login">Masuk untuk menjelajahi Takengon</string>
+    <string name="title_register">Buat Akun Baru</string>
+    <string name="subtitle_register">Daftar sekarang dan tentukan peran Anda</string>
+    <string name="username">Username</string>
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+    <string name="role">Peran (Role)</string>
+    <string name="role_user">Wisatawan (User)</string>
+    <string name="role_admin">Pengelola (Admin)</string>
+    <string name="btn_login">Masuk</string>
+    <string name="btn_register">Daftar</string>
+    <string name="prompt_register">Belum punya akun? Daftar di sini</string>
+    <string name="prompt_login">Sudah punya akun? Masuk di sini</string>
+    <string name="err_empty_field">Kolom ini tidak boleh kosong</string>
+    <string name="err_invalid_email">Format email tidak valid</string>
+    <string name="err_password_short">Password minimal 6 karakter</string>
+    <string name="err_login_failed">Username atau password salah</string>
+    <string name="err_username_exists">Username sudah terdaftar</string>
+    <string name="msg_register_success">Registrasi berhasil! Silakan login.</string>
+
+    <!-- Home & Search -->
+    <string name="search_placeholder">Cari tempat wisata&#8230;</string>
+    <string name="category_all">Semua</string>
+    <string name="category_lake">Danau &amp; Air</string>
+    <string name="category_mountain">Pegunungan</string>
+    <string name="category_culture">Sejarah &amp; Budaya</string>
+    <string name="category_agro">Agrowisata</string>
+    <string name="category_culinary">Kuliner &amp; Cafe</string>
+    <string name="empty_wisata">Tidak ada tempat wisata yang ditemukan</string>
+    <string name="empty_favorites">Belum ada wisata favorit Anda</string>
+
+    <!-- Detail Wisata -->
+    <string name="title_detail">Detail Wisata</string>
+    <string name="btn_open_maps">Buka Lokasi di Google Maps</string>
+    <string name="label_jam_buka">Jam Operasional</string>
+    <string name="label_harga">Harga Tiket</string>
+    <string name="label_deskripsi">Deskripsi</string>
+    <string name="label_lokasi">Lokasi / Alamat</string>
+    <string name="label_kategori">Kategori</string>
+    <string name="label_rating">Rating</string>
+
+    <!-- CRUD Admin -->
+    <string name="title_add_wisata">Tambah Wisata Baru</string>
+    <string name="title_edit_wisata">Edit Data Wisata</string>
+    <string name="btn_save">Simpan Data</string>
+    <string name="btn_edit">Edit Wisata</string>
+    <string name="btn_delete">Hapus Wisata</string>
+    <string name="confirm_delete_title">Konfirmasi Hapus</string>
+    <string name="confirm_delete_msg">Apakah Anda yakin ingin menghapus tempat wisata ini?</string>
+    <string name="btn_cancel">Batal</string>
+    <string name="btn_yes_delete">Ya, Hapus</string>
+    <string name="msg_wisata_added">Wisata berhasil ditambahkan</string>
+    <string name="msg_wisata_updated">Wisata berhasil diperbarui</string>
+    <string name="msg_wisata_deleted">Wisata berhasil dihapus</string>
+
+    <!-- Profile -->
+    <string name="title_profile">Profil Pengguna</string>
+    <string name="btn_logout">Keluar (Logout)</string>
+    <string name="confirm_logout_title">Konfirmasi Keluar</string>
+    <string name="confirm_logout_msg">Apakah Anda yakin ingin keluar dari aplikasi?</string>
+    <string name="label_total_favorite">Total Favorit</string>
+    <string name="label_status_role">Status Peran</string>
+</resources>
