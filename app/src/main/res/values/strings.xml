@@ -43,7 +43,7 @@
 
     <!-- Detail Wisata -->
     <string name="title_detail">Detail Wisata</string>
-    <string name="btn_open_maps">Buka Lokasi di Google Maps</string>
+    <string name="btn_open_maps">Petunjuk Rute di Google Maps</string>
     <string name="label_jam_buka">Jam Operasional</string>
     <string name="label_harga">Harga Tiket</string>
     <string name="label_deskripsi">Deskripsi</string>
