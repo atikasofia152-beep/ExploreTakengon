@@ -75,7 +75,21 @@ class WisataAdapter(
 
         private fun loadImage(urlStr: String, context: Context) {
             binding.imgWisata.setImageResource(R.drawable.ic_image_placeholder)
-            if (urlStr.startsWith("http")) {
+            if (urlStr.startsWith("content://") || urlStr.startsWith("file://")) {
+                executor.execute {
+                    try {
+                        val uri = android.net.Uri.parse(urlStr)
+                        val input = context.contentResolver.openInputStream(uri)
+                        val bitmap = BitmapFactory.decodeStream(input)
+                        input?.close()
+                        if (bitmap != null) {
+                            mainHandler.post { binding.imgWisata.setImageBitmap(bitmap) }
+                        }
+                    } catch (e: Exception) {
+                        e.printStackTrace()
+                    }
+                }
+            } else if (urlStr.startsWith("http")) {
                 executor.execute {
                     try {
                         val conn = URL(urlStr).openConnection() as java.net.HttpURLConnection

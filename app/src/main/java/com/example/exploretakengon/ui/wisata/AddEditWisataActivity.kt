@@ -1,8 +1,11 @@
 package com.example.exploretakengon.ui.wisata
 
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.widget.ArrayAdapter
 import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import com.example.exploretakengon.R
 import com.example.exploretakengon.data.db.DatabaseHelper
@@ -27,6 +30,22 @@ class AddEditWisataActivity : AppCompatActivity() {
         "Kuliner & Cafe"
     )
 
+    private val pickImageLauncher =
+        registerForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
+            if (uri != null) {
+                try {
+                    contentResolver.takePersistableUriPermission(
+                        uri,
+                        Intent.FLAG_GRANT_READ_URI_PERMISSION
+                    )
+                } catch (e: Exception) {
+                    e.printStackTrace()
+                }
+                binding.etImageUrl.setText(uri.toString())
+                Toast.makeText(this, "Foto berhasil dipilih dari galeri!", Toast.LENGTH_SHORT).show()
+            }
+        }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityAddEditWisataBinding.inflate(layoutInflater)
@@ -40,6 +59,10 @@ class AddEditWisataActivity : AppCompatActivity() {
         setupToolbar()
         setupDropdown()
         populateDataIfEditing()
+
+        binding.btnPickImage.setOnClickListener {
+            pickImageLauncher.launch("image/*")
+        }
 
         binding.btnSave.setOnClickListener {
             saveWisata()
