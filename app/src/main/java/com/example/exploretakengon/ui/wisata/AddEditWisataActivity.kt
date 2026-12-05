@@ -1,6 +1,5 @@
 package com.example.exploretakengon.ui.wisata
 
-import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.widget.ArrayAdapter
@@ -11,6 +10,8 @@ import com.example.exploretakengon.R
 import com.example.exploretakengon.data.db.DatabaseHelper
 import com.example.exploretakengon.data.model.Wisata
 import com.example.exploretakengon.databinding.ActivityAddEditWisataBinding
+import java.io.File
+import java.io.FileOutputStream
 
 class AddEditWisataActivity : AppCompatActivity() {
 
@@ -33,18 +34,32 @@ class AddEditWisataActivity : AppCompatActivity() {
     private val pickImageLauncher =
         registerForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
             if (uri != null) {
-                try {
-                    contentResolver.takePersistableUriPermission(
-                        uri,
-                        Intent.FLAG_GRANT_READ_URI_PERMISSION
-                    )
-                } catch (e: Exception) {
-                    e.printStackTrace()
+                val savedPath = saveImageToInternalStorage(uri)
+                if (savedPath != null) {
+                    binding.etImageUrl.setText(savedPath)
+                    Toast.makeText(this, "Foto berhasil disimpan ke penyimpanan aplikasi!", Toast.LENGTH_SHORT).show()
+                } else {
+                    binding.etImageUrl.setText(uri.toString())
+                    Toast.makeText(this, "Foto berhasil dipilih!", Toast.LENGTH_SHORT).show()
                 }
-                binding.etImageUrl.setText(uri.toString())
-                Toast.makeText(this, "Foto berhasil dipilih dari galeri!", Toast.LENGTH_SHORT).show()
             }
         }
+
+    private fun saveImageToInternalStorage(uri: Uri): String? {
+        return try {
+            val inputStream = contentResolver.openInputStream(uri) ?: return null
+            val fileName = "wisata_img_${System.currentTimeMillis()}.jpg"
+            val file = File(filesDir, fileName)
+            val outputStream = FileOutputStream(file)
+            inputStream.copyTo(outputStream)
+            inputStream.close()
+            outputStream.close()
+            file.absolutePath
+        } catch (e: Exception) {
+            e.printStackTrace()
+            null
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

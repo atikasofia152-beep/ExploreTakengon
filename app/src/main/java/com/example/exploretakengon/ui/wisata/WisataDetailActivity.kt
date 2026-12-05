@@ -92,7 +92,22 @@ class WisataDetailActivity : AppCompatActivity() {
 
     private fun loadImage(urlStr: String) {
         binding.imgDetailHeader.setImageResource(R.drawable.ic_image_placeholder)
-        if (urlStr.startsWith("content://") || urlStr.startsWith("file://")) {
+        if (urlStr.startsWith("/") || urlStr.startsWith("file://")) {
+            executor.execute {
+                try {
+                    val filePath = if (urlStr.startsWith("file://")) Uri.parse(urlStr).path!! else urlStr
+                    val file = java.io.File(filePath)
+                    if (file.exists()) {
+                        val bitmap = BitmapFactory.decodeFile(file.absolutePath)
+                        if (bitmap != null) {
+                            mainHandler.post { binding.imgDetailHeader.setImageBitmap(bitmap) }
+                        }
+                    }
+                } catch (e: Exception) {
+                    e.printStackTrace()
+                }
+            }
+        } else if (urlStr.startsWith("content://")) {
             executor.execute {
                 try {
                     val uri = Uri.parse(urlStr)
