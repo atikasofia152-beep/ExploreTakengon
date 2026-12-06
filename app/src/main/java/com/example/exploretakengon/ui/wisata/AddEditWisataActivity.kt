@@ -1,5 +1,7 @@
 package com.example.exploretakengon.ui.wisata
 
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.net.Uri
 import android.os.Bundle
 import android.widget.ArrayAdapter
@@ -48,17 +50,39 @@ class AddEditWisataActivity : AppCompatActivity() {
     private fun saveImageToInternalStorage(uri: Uri): String? {
         return try {
             val inputStream = contentResolver.openInputStream(uri) ?: return null
+            val originalBitmap = BitmapFactory.decodeStream(inputStream)
+            inputStream.close()
+            if (originalBitmap == null) return null
+
+            val scaledBitmap = scaleBitmapIfNeeded(originalBitmap, 1200)
             val fileName = "wisata_img_${System.currentTimeMillis()}.jpg"
             val file = File(filesDir, fileName)
             val outputStream = FileOutputStream(file)
-            inputStream.copyTo(outputStream)
-            inputStream.close()
+            scaledBitmap.compress(Bitmap.CompressFormat.JPEG, 85, outputStream)
+            outputStream.flush()
             outputStream.close()
             file.absolutePath
         } catch (e: Exception) {
             e.printStackTrace()
             null
         }
+    }
+
+    private fun scaleBitmapIfNeeded(bitmap: Bitmap, maxDimension: Int): Bitmap {
+        val width = bitmap.width
+        val height = bitmap.height
+        if (width <= maxDimension && height <= maxDimension) return bitmap
+        val ratio = width.toFloat() / height.toFloat()
+        val newWidth: Int
+        val newHeight: Int
+        if (width > height) {
+            newWidth = maxDimension
+            newHeight = (maxDimension / ratio).toInt()
+        } else {
+            newHeight = maxDimension
+            newWidth = (maxDimension * ratio).toInt()
+        }
+        return Bitmap.createScaledBitmap(bitmap, newWidth, newHeight, true)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -167,7 +191,7 @@ class AddEditWisataActivity : AppCompatActivity() {
             lokasi = lokasi,
             latitude = lat,
             longitude = lng,
-            imageUrl = imageUrl.ifEmpty { "https://images.unsplash.com/photo-1506744038136-46273834b3fb" },
+            imageUrl = imageUrl.ifEmpty { "img_danau_laut_tawar" },
             rating = rating,
             hargaTiket = finalHarga,
             jamBuka = finalJam

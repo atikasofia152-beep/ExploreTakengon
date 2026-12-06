@@ -3,15 +3,16 @@ package com.example.exploretakengon.ui.wisata
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.net.Uri
 import android.os.Handler
 import android.os.Looper
 import android.view.LayoutInflater
 import android.view.ViewGroup
-import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.example.exploretakengon.R
 import com.example.exploretakengon.data.model.Wisata
 import com.example.exploretakengon.databinding.ItemWisataBinding
+import java.io.File
 import java.net.URL
 import java.util.concurrent.Executors
 
@@ -78,10 +79,10 @@ class WisataAdapter(
             if (urlStr.startsWith("/") || urlStr.startsWith("file://")) {
                 executor.execute {
                     try {
-                        val filePath = if (urlStr.startsWith("file://")) android.net.Uri.parse(urlStr).path!! else urlStr
-                        val file = java.io.File(filePath)
+                        val filePath = if (urlStr.startsWith("file://")) Uri.parse(urlStr).path!! else urlStr
+                        val file = File(filePath)
                         if (file.exists()) {
-                            val bitmap = BitmapFactory.decodeFile(file.absolutePath)
+                            val bitmap = decodeSampledBitmap(file.absolutePath, 800, 800)
                             if (bitmap != null) {
                                 mainHandler.post { binding.imgWisata.setImageBitmap(bitmap) }
                             }
@@ -93,10 +94,8 @@ class WisataAdapter(
             } else if (urlStr.startsWith("content://")) {
                 executor.execute {
                     try {
-                        val uri = android.net.Uri.parse(urlStr)
-                        val input = context.contentResolver.openInputStream(uri)
-                        val bitmap = BitmapFactory.decodeStream(input)
-                        input?.close()
+                        val uri = Uri.parse(urlStr)
+                        val bitmap = decodeSampledBitmapFromStream(context, uri, 800, 800)
                         if (bitmap != null) {
                             mainHandler.post { binding.imgWisata.setImageBitmap(bitmap) }
                         }
@@ -129,6 +128,54 @@ class WisataAdapter(
                     binding.imgWisata.setImageResource(resId)
                 }
             }
+        }
+
+        private fun decodeSampledBitmap(filePath: String, reqWidth: Int, reqHeight: Int): Bitmap? {
+            return try {
+                val options = BitmapFactory.Options().apply {
+                    inJustDecodeBounds = true
+                }
+                BitmapFactory.decodeFile(filePath, options)
+                options.inSampleSize = calculateInSampleSize(options, reqWidth, reqHeight)
+                options.inJustDecodeBounds = false
+                BitmapFactory.decodeFile(filePath, options)
+            } catch (e: Exception) {
+                null
+            }
+        }
+
+        private fun decodeSampledBitmapFromStream(context: Context, uri: Uri, reqWidth: Int, reqHeight: Int): Bitmap? {
+            return try {
+                var input = context.contentResolver.openInputStream(uri) ?: return null
+                val options = BitmapFactory.Options().apply {
+                    inJustDecodeBounds = true
+                }
+                BitmapFactory.decodeStream(input, null, options)
+                input.close()
+
+                options.inSampleSize = calculateInSampleSize(options, reqWidth, reqHeight)
+                options.inJustDecodeBounds = false
+
+                input = context.contentResolver.openInputStream(uri) ?: return null
+                val bitmap = BitmapFactory.decodeStream(input, null, options)
+                input.close()
+                bitmap
+            } catch (e: Exception) {
+                null
+            }
+        }
+
+        private fun calculateInSampleSize(options: BitmapFactory.Options, reqWidth: Int, reqHeight: Int): Int {
+            val (height: Int, width: Int) = options.outHeight to options.outWidth
+            var inSampleSize = 1
+            if (height > reqHeight || width > reqWidth) {
+                val halfHeight: Int = height / 2
+                val halfWidth: Int = width / 2
+                while (halfHeight / inSampleSize >= reqHeight && halfWidth / inSampleSize >= reqWidth) {
+                    inSampleSize *= 2
+                }
+            }
+            return inSampleSize
         }
     }
 }

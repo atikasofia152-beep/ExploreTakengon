@@ -1,6 +1,8 @@
 package com.example.exploretakengon.ui.wisata
 
+import android.content.Context
 import android.content.Intent
+import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
 import android.os.Bundle
@@ -15,6 +17,7 @@ import com.example.exploretakengon.data.db.DatabaseHelper
 import com.example.exploretakengon.data.model.Wisata
 import com.example.exploretakengon.data.pref.SessionManager
 import com.example.exploretakengon.databinding.ActivityWisataDetailBinding
+import java.io.File
 import java.net.URL
 import java.util.concurrent.Executors
 
@@ -96,9 +99,9 @@ class WisataDetailActivity : AppCompatActivity() {
             executor.execute {
                 try {
                     val filePath = if (urlStr.startsWith("file://")) Uri.parse(urlStr).path!! else urlStr
-                    val file = java.io.File(filePath)
+                    val file = File(filePath)
                     if (file.exists()) {
-                        val bitmap = BitmapFactory.decodeFile(file.absolutePath)
+                        val bitmap = decodeSampledBitmap(file.absolutePath, 1200, 1200)
                         if (bitmap != null) {
                             mainHandler.post { binding.imgDetailHeader.setImageBitmap(bitmap) }
                         }
@@ -111,9 +114,7 @@ class WisataDetailActivity : AppCompatActivity() {
             executor.execute {
                 try {
                     val uri = Uri.parse(urlStr)
-                    val input = contentResolver.openInputStream(uri)
-                    val bitmap = BitmapFactory.decodeStream(input)
-                    input?.close()
+                    val bitmap = decodeSampledBitmapFromStream(this, uri, 1200, 1200)
                     if (bitmap != null) {
                         mainHandler.post { binding.imgDetailHeader.setImageBitmap(bitmap) }
                     }
@@ -146,6 +147,54 @@ class WisataDetailActivity : AppCompatActivity() {
                 binding.imgDetailHeader.setImageResource(resId)
             }
         }
+    }
+
+    private fun decodeSampledBitmap(filePath: String, reqWidth: Int, reqHeight: Int): Bitmap? {
+        return try {
+            val options = BitmapFactory.Options().apply {
+                inJustDecodeBounds = true
+            }
+            BitmapFactory.decodeFile(filePath, options)
+            options.inSampleSize = calculateInSampleSize(options, reqWidth, reqHeight)
+            options.inJustDecodeBounds = false
+            BitmapFactory.decodeFile(filePath, options)
+        } catch (e: Exception) {
+            null
+        }
+    }
+
+    private fun decodeSampledBitmapFromStream(context: Context, uri: Uri, reqWidth: Int, reqHeight: Int): Bitmap? {
+        return try {
+            var input = context.contentResolver.openInputStream(uri) ?: return null
+            val options = BitmapFactory.Options().apply {
+                inJustDecodeBounds = true
+            }
+            BitmapFactory.decodeStream(input, null, options)
+            input.close()
+
+            options.inSampleSize = calculateInSampleSize(options, reqWidth, reqHeight)
+            options.inJustDecodeBounds = false
+
+            input = context.contentResolver.openInputStream(uri) ?: return null
+            val bitmap = BitmapFactory.decodeStream(input, null, options)
+            input.close()
+            bitmap
+        } catch (e: Exception) {
+            null
+        }
+    }
+
+    private fun calculateInSampleSize(options: BitmapFactory.Options, reqWidth: Int, reqHeight: Int): Int {
+        val (height: Int, width: Int) = options.outHeight to options.outWidth
+        var inSampleSize = 1
+        if (height > reqHeight || width > reqWidth) {
+            val halfHeight: Int = height / 2
+            val halfWidth: Int = width / 2
+            while (halfHeight / inSampleSize >= reqHeight && halfWidth / inSampleSize >= reqWidth) {
+                inSampleSize *= 2
+            }
+        }
+        return inSampleSize
     }
 
     private fun setupListeners() {
