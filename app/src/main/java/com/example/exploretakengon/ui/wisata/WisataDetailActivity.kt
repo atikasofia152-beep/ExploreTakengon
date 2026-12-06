@@ -177,17 +177,16 @@ class WisataDetailActivity : AppCompatActivity() {
 
     private fun openGoogleMaps() {
         val w = wisata ?: return
-        val geoUri = Uri.parse("geo:${w.latitude},${w.longitude}?q=${w.latitude},${w.longitude}(${Uri.encode(w.nama)})")
-        val mapIntent = Intent(Intent.ACTION_VIEW, geoUri).apply {
+        val dirUri = Uri.parse("https://www.google.com/maps/dir/?api=1&destination=${w.latitude},${w.longitude}")
+        val mapIntent = Intent(Intent.ACTION_VIEW, dirUri).apply {
             setPackage("com.google.android.apps.maps")
         }
 
         if (mapIntent.resolveActivity(packageManager) != null) {
             startActivity(mapIntent)
         } else {
-            // Fallback to Web Browser Google Maps
-            val webUri = Uri.parse("https://www.google.com/maps/search/?api=1&query=${w.latitude},${w.longitude}")
-            startActivity(Intent(Intent.ACTION_VIEW, webUri))
+            // Fallback to Web Browser Google Maps Directions
+            startActivity(Intent(Intent.ACTION_VIEW, dirUri))
         }
     }
 
