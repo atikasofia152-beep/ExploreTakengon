@@ -52,37 +52,50 @@ Aplikasi ini menyediakan informasi komprehensif mengenai berbagai destinasi ungg
 
 ## **3. STRUKTUR DATA & ENTITY RELATIONSHIP DIAGRAM (ERD)**
 
-Aplikasi menggunakan penyimpanan database persisten **SQLite** dengan 3 tabel utama:
+Aplikasi menggunakan penyimpanan database persisten **SQLite** dengan 3 entitas/tabel utama:
 
+### **A. Diagram Relasi Entitas (Mermaid ERD)**
+
+```mermaid
+erDiagram
+    USERS ||--o{ FAVORITES : "memiliki"
+    WISATA ||--o{ FAVORITES : "ditandai"
+
+    USERS {
+        INTEGER id PK "Auto Increment"
+        TEXT username "Unique Login Name"
+        TEXT email "Alamat Email"
+        TEXT password "Kata Sandi"
+        TEXT role "ADMIN / USER"
+    }
+
+    WISATA {
+        INTEGER id PK "Auto Increment"
+        TEXT nama "Nama Tempat Wisata"
+        TEXT kategori "Kategori Wisata"
+        TEXT deskripsi "Deskripsi Lengkap"
+        TEXT lokasi "Alamat / Lokasi"
+        REAL latitude "Koordinat GPS Lat"
+        REAL longitude "Koordinat GPS Lng"
+        TEXT imageUrl "Aset Gambar / Path"
+        REAL rating "Nilai Rating (1-5)"
+        TEXT hargaTiket "Harga Tiket Masuk"
+        TEXT jamBuka "Jam Operasional"
+    }
+
+    FAVORITES {
+        INTEGER user_id PK, FK "Referensi USERS(id)"
+        INTEGER wisata_id PK, FK "Referensi WISATA(id)"
+    }
 ```
-+------------------------------------+
-|               USERS                |
-+------------------------------------+
-| id          : INTEGER (PK, AUTO)   |
-| username    : TEXT (UNIQUE)        |
-| email       : TEXT                 |
-| password    : TEXT                 |
-| role        : TEXT                 |
-+------------------------------------+
-                  |
-                  | 1 : N
-                  v
-+------------------------------------+          +------------------------------------+
-|             FAVORITES              |          |              WISATA                |
-+------------------------------------+          +------------------------------------+
-| user_id     : INTEGER (PK, FK)     |------->  | id          : INTEGER (PK, AUTO)   |
-| wisata_id   : INTEGER (PK, FK)     |          | nama        : TEXT                 |
-+------------------------------------+          | kategori    : TEXT                 |
-                                                | deskripsi   : TEXT                 |
-                                                | lokasi      : TEXT                 |
-                                                | latitude    : REAL                 |
-                                                | longitude   : REAL                 |
-                                                | imageUrl    : TEXT                 |
-                                                | rating      : REAL                 |
-                                                | hargaTiket  : TEXT                 |
-                                                | jamBuka     : TEXT                 |
-                                                +------------------------------------+
-```
+
+### **B. Deskripsi Kardinalitas & Relasi**
+1. **USERS ➔ FAVORITES (1 : N)**:  
+   Satu pengguna (*User*) dapat menandai banyak destinasi wisata sebagai favoritnya.
+2. **WISATA ➔ FAVORITES (1 : N)**:  
+   Satu destinasi wisata (*Wisata*) dapat difavoritkan oleh banyak pengguna yang berbeda.
+3. **USERS ➔ WISATA (M : N)**:  
+   Relasi antara Pengguna dan Wisata bersifat *Many-to-Many* melalui tabel penghubung (*Junction Table*) **FAVORITES**.
 
 ---
 
@@ -97,7 +110,7 @@ Aplikasi menggunakan penyimpanan database persisten **SQLite** dengan 3 tabel ut
    - Header Gradien Hijau Teal (`bg_header_gradient`).
    - Kotak Pencarian (*Search Bar*).
    - *Carousel* Horizontal Destinasi Populer ✨.
-   - *Group Chip Filter* Kategori.
+   - *Group Chip Filter* Kategori (*Danau, Pegunungan, Sejarah, Agrowisata, Kuliner & Cafe*).
    - *RecyclerView* Kartu Wisata.
 
 3. **Halaman Detail Wisata (`WisataDetailActivity`):**
@@ -120,8 +133,8 @@ Aplikasi menggunakan penyimpanan database persisten **SQLite** dengan 3 tabel ut
 
 ## **5. TAUTAN DELIVERABLES**
 
-1. **Link Repository GitHub:** `https://github.com/USERNAME_ANDA/ExploreTakengon`
-2. **Link Download Aplikasi (APK):** `https://github.com/USERNAME_ANDA/ExploreTakengon/releases/download/v1.0.0/app-debug.apk`
+1. **Link Repository GitHub:** `https://github.com/atikasofia152-beep/ExploreTakengon`
+2. **Link Download Aplikasi (APK):** `https://github.com/atikasofia152-beep/ExploreTakengon/releases/download/v1.0.0/app-debug.apk`
 3. **Link Video Demo:** *(Cantumkan link Google Drive / YouTube video demo 3-5 menit)*
 
 ---
