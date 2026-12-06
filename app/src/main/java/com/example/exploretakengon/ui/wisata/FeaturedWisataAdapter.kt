@@ -13,6 +13,7 @@ import com.example.exploretakengon.R
 import com.example.exploretakengon.data.model.Wisata
 import com.example.exploretakengon.databinding.ItemFeaturedWisataBinding
 import java.io.File
+import java.net.HttpURLConnection
 import java.net.URL
 import java.util.concurrent.Executors
 
@@ -90,12 +91,25 @@ class FeaturedWisataAdapter(
             } else if (urlStr.startsWith("http")) {
                 executor.execute {
                     try {
-                        val conn = URL(urlStr).openConnection() as java.net.HttpURLConnection
-                        conn.connectTimeout = 5000
-                        conn.readTimeout = 5000
+                        var conn = URL(urlStr).openConnection() as HttpURLConnection
+                        conn.connectTimeout = 8000
+                        conn.readTimeout = 8000
+                        conn.instanceFollowRedirects = true
                         conn.setRequestProperty("User-Agent", "Mozilla/5.0")
+
+                        val status = conn.responseCode
+                        if (status == HttpURLConnection.HTTP_MOVED_TEMP || status == HttpURLConnection.HTTP_MOVED_PERM || status == HttpURLConnection.HTTP_SEE_OTHER) {
+                            val newUrl = conn.getHeaderField("Location")
+                            conn.disconnect()
+                            conn = URL(newUrl).openConnection() as HttpURLConnection
+                            conn.setRequestProperty("User-Agent", "Mozilla/5.0")
+                        }
+
                         val input = conn.inputStream
-                        val bitmap = BitmapFactory.decodeStream(input)
+                        val options = BitmapFactory.Options().apply {
+                            inSampleSize = 2
+                        }
+                        val bitmap = BitmapFactory.decodeStream(input, null, options)
                         conn.disconnect()
                         if (bitmap != null) {
                             mainHandler.post {

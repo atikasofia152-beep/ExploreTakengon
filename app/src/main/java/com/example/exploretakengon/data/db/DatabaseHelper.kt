@@ -13,7 +13,7 @@ class DatabaseHelper(context: Context) :
 
     companion object {
         private const val DATABASE_NAME = "ExploreTakengon.db"
-        private const val DATABASE_VERSION = 5
+        private const val DATABASE_VERSION = 6
 
         // Table Users
         private const val TABLE_USERS = "users"
@@ -111,7 +111,7 @@ class DatabaseHelper(context: Context) :
                 lokasi = "Kec. Lut Tawar, Kabupaten Aceh Tengah, Aceh",
                 latitude = -4.6224,
                 longitude = 96.8837,
-                imageUrl = "img_danau_laut_tawar",
+                imageUrl = "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=800",
                 rating = 4.8,
                 hargaTiket = "Gratis",
                 jamBuka = "24 Jam"
@@ -123,7 +123,7 @@ class DatabaseHelper(context: Context) :
                 lokasi = "Kec. Bebesen, Kabupaten Aceh Tengah, Aceh",
                 latitude = -4.6361,
                 longitude = 96.8206,
-                imageUrl = "img_pantan_terong",
+                imageUrl = "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800",
                 rating = 4.7,
                 hargaTiket = "Rp 10.000",
                 jamBuka = "07.00 - 18.00 WIB"
@@ -135,7 +135,7 @@ class DatabaseHelper(context: Context) :
                 lokasi = "Kampung Bale, Kec. Lut Tawar, Aceh Tengah",
                 latitude = -4.6288,
                 longitude = 96.8489,
-                imageUrl = "img_bur_telege",
+                imageUrl = "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=800",
                 rating = 4.6,
                 hargaTiket = "Rp 5.000",
                 jamBuka = "08.00 - 18.00 WIB"
@@ -147,7 +147,7 @@ class DatabaseHelper(context: Context) :
                 lokasi = "Desa Mengaya, Kec. Bintang, Aceh Tengah",
                 latitude = -4.5950,
                 longitude = 96.9380,
-                imageUrl = "img_air_terjun_mengaya",
+                imageUrl = "https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?w=800",
                 rating = 4.5,
                 hargaTiket = "Rp 10.000",
                 jamBuka = "08.00 - 17.00 WIB"
@@ -159,7 +159,7 @@ class DatabaseHelper(context: Context) :
                 lokasi = "Pegasing, Kabupaten Aceh Tengah, Aceh",
                 latitude = -4.6083,
                 longitude = 96.8372,
-                imageUrl = "img_dermaga_lukup_badak",
+                imageUrl = "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800",
                 rating = 4.8,
                 hargaTiket = "Rp 50.000 (Rafting)",
                 jamBuka = "08.30 - 17.30 WIB"
@@ -171,7 +171,7 @@ class DatabaseHelper(context: Context) :
                 lokasi = "Kec. Kebayakan, Aceh Tengah",
                 latitude = -4.6475,
                 longitude = 96.8621,
-                imageUrl = "img_goa_loyang_kutu",
+                imageUrl = "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=800",
                 rating = 4.4,
                 hargaTiket = "Rp 5.000",
                 jamBuka = "08.00 - 16.00 WIB"
@@ -183,7 +183,7 @@ class DatabaseHelper(context: Context) :
                 lokasi = "Pegasing, Kabupaten Aceh Tengah, Aceh",
                 latitude = -4.5800,
                 longitude = 96.8100,
-                imageUrl = "img_kebun_kopi_gayo",
+                imageUrl = "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=800",
                 rating = 4.9,
                 hargaTiket = "Rp 20.000",
                 jamBuka = "08.00 - 17.00 WIB"
@@ -195,7 +195,7 @@ class DatabaseHelper(context: Context) :
                 lokasi = "Mendale, Kec. Kebayakan, Kabupaten Aceh Tengah, Aceh",
                 latitude = -4.6275,
                 longitude = 96.8640,
-                imageUrl = "img_cafe_tujuh_semeja",
+                imageUrl = "https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=800",
                 rating = 4.7,
                 hargaTiket = "Rp 15.000 - Rp 50.000",
                 jamBuka = "09.00 - 23.00 WIB"
@@ -207,7 +207,7 @@ class DatabaseHelper(context: Context) :
                 lokasi = "Mendale, Kec. Kebayakan, Kabupaten Aceh Tengah, Aceh",
                 latitude = -4.6292,
                 longitude = 96.8655,
-                imageUrl = "img_teluk_mendale",
+                imageUrl = "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800",
                 rating = 4.8,
                 hargaTiket = "Rp 5.000",
                 jamBuka = "08.00 - 18.00 WIB"
@@ -219,7 +219,7 @@ class DatabaseHelper(context: Context) :
                 lokasi = "Kec. Bebesen, Kabupaten Aceh Tengah, Aceh",
                 latitude = -4.6310,
                 longitude = 96.8290,
-                imageUrl = "img_hug_coffee",
+                imageUrl = "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800",
                 rating = 4.7,
                 hargaTiket = "Rp 20.000 - Rp 45.000",
                 jamBuka = "10.00 - 22.00 WIB"
