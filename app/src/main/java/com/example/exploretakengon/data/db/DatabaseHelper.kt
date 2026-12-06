@@ -291,6 +291,20 @@ class DatabaseHelper(context: Context) :
         return exists
     }
 
+    fun hasAdminAccount(): Boolean {
+        val db = readableDatabase
+        val cursor = db.query(
+            TABLE_USERS,
+            arrayOf(KEY_USER_ID),
+            "$KEY_USER_ROLE=?",
+            arrayOf(SessionManager.ROLE_ADMIN),
+            null, null, null
+        )
+        val count = cursor.count
+        cursor.close()
+        return count > 0
+    }
+
     // --- WISATA QUERIES (CRUD) ---
     fun insertWisata(wisata: Wisata): Long {
         val db = writableDatabase

@@ -70,6 +70,11 @@ class RegisterActivity : AppCompatActivity() {
             binding.tilPassword.error = null
         }
 
+        if (role == SessionManager.ROLE_ADMIN && dbHelper.hasAdminAccount()) {
+            Toast.makeText(this, "Hanya diperbolehkan 1 akun Admin di aplikasi ini. Silakan daftar sebagai Wisatawan (User) atau login sebagai Admin bawaan.", Toast.LENGTH_LONG).show()
+            isValid = false
+        }
+
         if (!isValid) return
 
         val newUser = User(
